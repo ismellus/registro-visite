@@ -195,6 +195,7 @@ function renderMain() {
   else if (ui.view === 'new') m.innerHTML = newHTML();
   else if (ui.view === 'queue') m.innerHTML = queueHTML();
   else if (ui.view === 'cal') m.innerHTML = calHTML();
+  else if (ui.view === 'vendite') m.innerHTML = Vendite.html();
   else if (ui.view === 'ok') m.innerHTML = okHTML();
   bindMain();
 }
@@ -238,7 +239,7 @@ function dashHTML() {
   const ora = new Date().getHours();
   return `<div class="dash-head"><div><h1>${ora < 13 ? 'Buongiorno' : ora < 18 ? 'Buon pomeriggio' : 'Buonasera'}${op ? ', ' + esc(op) : ''}</h1>
    <div class="meta">${new Date().toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</div></div>
-   <div class="d-actions"><button class="btn" type="button" data-act="cal">Calendario</button><button class="btn" type="button" data-act="list">Tutti i clienti</button><button class="btn primary" type="button" data-act="new">+ Nuovo cliente</button></div></div>
+   <div class="d-actions"><button class="btn" type="button" data-act="cal">Calendario</button><button class="btn" type="button" data-act="vendite">Le mie vendite</button><button class="btn" type="button" data-act="list">Tutti i clienti</button><button class="btn primary" type="button" data-act="new">+ Nuovo cliente</button></div></div>
   ${pendingCount() ? `<div class="msg warn">Hai ${pendingCount()} ${pendingCount() === 1 ? 'elemento' : 'elementi'} da inviare. Sincronizza a fine giornata, con il Wi-Fi o la rete mobile.</div>` : ''}
   <div class="kpis">
    ${kpi(late.length, 'Follow-up scaduti', 'late', true)}
@@ -466,6 +467,7 @@ function bindMain() {
   const sa = $('#showAll'); if (sa) sa.onclick = () => { ui.tutte = true; renderMain(); };
   document.querySelectorAll('#main .seg').forEach(s => s.onclick = e => { const b = e.target.closest('button'); if (!b) return; const was = b.getAttribute('aria-pressed') === 'true'; s.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', !was && x === b)); });
   const sf = $('#sf'); if (sf) sf.onsubmit = e => { e.preventDefault(); connect(); };
+  if (ui.view === 'vendite') Vendite.bind();
   const vf = $('#vf');
   if (vf) {
     const cont = $('#v_cont'), upd = () => $('#v_newcont').hidden = cont.value !== 'Altro / nuovo contatto';
